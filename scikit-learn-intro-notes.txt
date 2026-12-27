@@ -1,0 +1,12 @@
+We start with data, we eventually hand that data to a model, and then we get a prediction
+
+We split the dataset into two parts:
+
+X (Common Notation): Represents everything we are using to make the prediction
+Y (Common Notation): Contains the prediction im interested in making
+
+Lets say we are working on a model that can predict house prices in california:
+Y would be the house prices
+X would be all the other info about the house used to predict the price
+
+The model is responsible for making it's own rules to accuratly predict Y(House Price) based on X (All the other house info)
