@@ -1,0 +1,2 @@
+We know know that we pass y and x into our model and get predictions, however if we can transform and make changes to x before putting it in the model,
+that usally yields better results, and that's what pre-processing is. 
