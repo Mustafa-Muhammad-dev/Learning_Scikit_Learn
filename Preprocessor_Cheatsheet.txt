@@ -1,0 +1,19 @@
+START: Inspect Your Input Columns (X)
+ │
+ ├──► Has Missing Values (NaN)?
+ │     ├── Numbers ──► SimpleImputer(strategy="median")
+ │     └── Text    ──► SimpleImputer(strategy="most_frequent")
+ │
+ ├──► Text / Categorical Columns?
+ │     ├── Unordered names ("Toronto", "Red") ──► OneHotEncoder(handle_unknown="ignore")
+ │     └── Ranked order ("Low", "Med", "High") ──► OrdinalEncoder()
+ │
+ └──► Numeric Columns?
+       ├── Using a Tree Model (RandomForest, HistGradientBoosting, XGBoost)?
+       │     └──► Do Nothing! (Trees ignore scaling completely)
+       │
+       └── Using Linear / Distance / Neural Net (LogisticRegression, KNN, SVM, PyTorch)?
+             ├── Normal numbers (default)      ──► StandardScaler()
+             ├── Hard 0–1 / 0–255 bounds       ──► MinMaxScaler()
+             ├── Wild outliers / heavy skew    ──► QuantileTransformer()
+             └── Needs curved boundaries       ──► PolynomialFeatures()
